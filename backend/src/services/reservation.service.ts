@@ -8,6 +8,7 @@ import type {
 } from "../schemas/reservation.schemas.js";
 
 export async function listReservations(userId: string, role: Role) {
+    // The admin has access to all reservations
     return prisma.reservation.findMany({
         where: role === "ADMIN" ? {} : { userId },
     });
@@ -32,6 +33,8 @@ export async function createReservation(
     userId: string,
     data: CreateReservation,
 ) {
+
+    // Checking whether an offer exists in order to assign it to a reservation
     if (data.offerId) {
         const offer = await prisma.offer.findUnique({
             where: { id: data.offerId },
@@ -76,10 +79,12 @@ export async function updateReservation(
             throw new AppError("dateFrom cannot be later than dateTo", 400);
         }
 
+        // We are creating a new array, with types assigned by the Prisma TypeScript compiler.
         const patch: Prisma.ReservationUncheckedUpdateManyInput = {};
         if (data.dateFrom !== undefined) patch.dateFrom = data.dateFrom;
         if (data.dateTo !== undefined) patch.dateTo = data.dateTo;
         if (data.status !== undefined) patch.status = data.status;
+
         const result = await prisma.reservation.updateMany({
             where: { id, userId, status: "ACTIVE" },
             data: patch,

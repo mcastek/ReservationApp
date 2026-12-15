@@ -19,6 +19,7 @@ export function errorHandler(
         return;
     }
 
+    // outputting an error message using the AppError class, which stores information regarding the code
     if (error instanceof AppError) {
         res.status(error.statusCode).json({
             message: error.message,
@@ -28,7 +29,10 @@ export function errorHandler(
     }
 
     if (error instanceof ZodError) {
-        res.status(400).json({ message: "Invalid input", errors: error.issues });
+        res.status(400).json({
+            message: "Invalid input",
+            errors: error.issues,
+        });
         return;
     }
 
@@ -39,16 +43,24 @@ export function errorHandler(
         "code" in error
     ) {
         const code = error.code;
+
+        // detecting an item that already exists in the database
         if (code === "P2002") {
-            res.status(409).json({ message: "A record with this value already exists" });
+            res.status(409).json({
+                message: "A record with this value already exists",
+            });
             return;
         }
         if (code === "P2025") {
             res.status(404).json({ message: "Record not found" });
             return;
         }
+
+        // detecting the absence of an available foreign key
         if (code === "P2003") {
-            res.status(400).json({ message: "Referenced record does not exist" });
+            res.status(400).json({
+                message: "Referenced record does not exist",
+            });
             return;
         }
     }
