@@ -1,0 +1,26 @@
+.tooltip {
+    --tooltip-bg: #1e1e1e;
+    --tooltip-border-radius: 8px;
+    --tooltip-margin: 4px;
+    
+    /* tooltip text style */
+    --tooltip-color: #dfdfdf;
+    --tooltip-text-size: 12px;
+
+    display: none;
+
+    margin: var(--tooltip-margin);
+    background-color: var(--tooltip-bg);
+    padding: 6px 12px;
+    border-radius: var(--tooltip-border-radius);
+    border: 1px solid #5a5a5a;
+
+    
+    color: var(--tooltip-color);
+    font-size: var(--tooltip-text-size);
+
+    position: fixed;
+    position-anchor: var(--anchor-name);
+    position-area: top;
+    position-try-fallbacks: flip-block;
+}
