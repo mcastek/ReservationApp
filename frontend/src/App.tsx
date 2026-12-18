@@ -1,15 +1,16 @@
 import ButtonIcon from "./components/button icon/buttonIcon";
+import TimeInput from "./components/time input/timeInput";
 import Tooltip from "./components/tooltip/tooltip";
 
 function App() {
     return (
         <>
-            <div style={{ padding: "64px" }}>
+            <div style={{ padding: "64px", display: "flex" }}>
                 <ButtonIcon
                     id="test-button"
                     anchorName="--test"
                     intent={"ghost"}
-                    size={"mini"}
+                    size={"normal"}
                 >
                     {
                         <svg
@@ -29,6 +30,7 @@ function App() {
                     }
                 </ButtonIcon>
                 <Tooltip anchorName="--test">Test tooltip</Tooltip>
+                <TimeInput />
             </div>
         </>
     );

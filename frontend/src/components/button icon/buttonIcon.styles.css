@@ -1,7 +1,7 @@
 .icon {
     --icon-color: #616161;
     --icon-color-hover: #1e1e1e;
-    --icon-size: 16px;
+    --icon-size: none;
 
     color: var(--icon-color);
     height: var(--icon-size, 16px);
@@ -27,7 +27,7 @@
 
     anchor-name: var(--anchor-name);
     
-    &.roundedFull {
+    &.rounded-full {
         border-radius: var(--border-radius-full);
     }
 

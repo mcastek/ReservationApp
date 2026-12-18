@@ -13,7 +13,7 @@ export const buttonIconVariants = cva("buttonIcon", {
         },
         roundedFull: {
             false: "",
-            true: "roundedFull",
+            true: "rounded-full",
         },
         disabled: {
             false: null,
