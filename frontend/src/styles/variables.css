@@ -1,0 +1,12 @@
+:root {
+    --accent-color: #1e1e1e;
+    --hover-color: #dfecff;
+
+    /* Card style */
+    --card-p-big: 1rem;
+    --card-p-base: 0.5rem;
+    --card-p-mini: 0.25rem;
+
+    --card-br-base: 0.5rem;
+    --card-br-mini: 0.25rem;
+}
