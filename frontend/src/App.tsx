@@ -1,3 +1,4 @@
+import Button from "./components/buttons/button/button";
 import ButtonIcon from "./components/buttons/buttonIcon/buttonIcon";
 import TimeInput from "./components/time input/timeInput";
 import Tooltip from "./components/tooltip/tooltip";
@@ -31,6 +32,9 @@ function App() {
                 </ButtonIcon>
                 <Tooltip anchorName="--test">Test tooltip</Tooltip>
                 <TimeInput />
+                <Button intent={"filled"} size={"xl"} radius={"sm"} disabled>
+                    Test
+                </Button>
             </div>
         </>
     );

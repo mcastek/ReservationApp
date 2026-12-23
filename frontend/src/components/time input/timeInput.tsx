@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./timeInput.style.css";
+import Button from "../buttons/button/button";
 
 interface TimePickerProps {
     value: String;
@@ -69,26 +70,36 @@ function TimePicker({ value, onChange }: TimePickerProps) {
             <div className="time-picker-columns">
                 <div className="time-picker--list">
                     {hours.map((hour) => (
-                        <button
-                            className={`time-picker--item ${hour === hourSelected && "selected"}`}
+                        <Button
+                            intent={hour === hourSelected ? "filled" : "ghost"}
+                            size={"lg"}
+                            radius={"md"}
+                            className={hour === hourSelected ? "selected" : ""}
                             key={hour}
                             onClick={() => handleSelectHour(hour)}
                             defaultValue={hourSelected}
                         >
                             {hour}
-                        </button>
+                        </Button>
                     ))}
                 </div>
                 <div className="time-picker--list">
                     {minutes.map((minute) => (
-                        <button
-                            className={`time-picker--item ${minute === minuteSelected && "selected"}`}
+                        <Button
+                            intent={
+                                minute === minuteSelected ? "filled" : "ghost"
+                            }
+                            size={"lg"}
+                            radius={"md"}
+                            className={
+                                minute === minuteSelected ? "selected" : ""
+                            }
                             key={minute}
                             onClick={() => handleSelectMinute(minute)}
                             defaultValue={minuteSelected}
                         >
                             {minute}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             </div>

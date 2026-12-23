@@ -1,0 +1,26 @@
+:root {
+    /* variant default */
+    --btn-default-bg: white;
+    --btn-default-hover-bg: var(--hover-color);
+    --btn-default-disabled-bg: var(--hover-color);
+    --btn-default-selected-bg: var(--hover-color);
+
+    --btn-filled-bg: var(--accent-color);
+    --btn-filled-hover-bg: #303030;
+    --btn-filled-disabled-bg: #303030;
+    --btn-filled-selected-bg: var(--accent-color);
+
+    --btn-ghost-bg: transparent;
+    --btn-ghost-hover-bg: #dfecff;
+    --btn-ghost-disabled-bg: #dfecff;
+    --btn-ghost-selected-bg: #dfecff;
+
+    --btn-radius-full: 333px;
+    --btn-radius-md: 0.5rem;
+    --btn-radius-sm: 0.25rem;
+
+    --btn-p-xl: 0.5rem 1.5rem;
+    --btn-p-lg: 0.5rem 1rem;
+    --btn-p-md: 0.25rem 0.75rem;
+    --btn-p-sm: 0.125rem 0.5rem;
+}
