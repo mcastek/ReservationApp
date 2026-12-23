@@ -17,6 +17,7 @@
         border: var(--input-b-width) var(--input-b-style) var(--input-b-color);
 
         width: 100%;
+        min-width: 80px;
     }
 
     input[type="time"]::-webkit-calendar-picker-indicator,
